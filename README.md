@@ -6,12 +6,15 @@ This plugin allows a library to specify an automatic search and replacement to s
 
 From the plugins page click 'Actions->Configure' to acces the configuration page.
 
-The plugin takes a block of YAML with two (optional) sections - one for patrons and one for items. You specify any number of three options: search, match, and replace
+The plugin takes a block of YAML with two (optional) sections - one for patrons and one for items. You specify any number of three options: match, search, and replace.
 Match defines a regex string that the plugin looks for to decide if the current barcode should be altered
 Search defines the regex string that will be replaced
 Replace defines the new regex string that will replace the above match
 
-If a barcode does not match the 'match' expression it will not be altered
+If a barcode does not match the 'match' expression, it will not be altered.
+If the barcode does not contain a portion that matches the 'search' expression, it will not be altered.
+
+The 'replace' expression may contain a list of pairs of branchcodes and replacement values. Replacement values will be used based on the user's logged-in branch. The list may contain a '_default' value to be used when the user's branch is not otherwise listed. If the user's branch is not listed and there is no default, a matching barcode will not be altered.
 
 Example:
 ```YAML
