@@ -69,7 +69,7 @@ sub barcode_transform {
 
         next unless $match && $search;
 
-        my $is_match = $barcode =~ m/$match/g;
+        my $is_match = $barcode =~ m/$match/;
         if ( $is_match ) {
             if ( ref($replace) ) {
                 my $branchcode = $forced_branchcode ? $forced_branchcode :
